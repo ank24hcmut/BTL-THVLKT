@@ -1,47 +1,180 @@
-# BTL Câu 3B – SpO₂ Analyzer
+# SpO₂ Analyzer – BTL Tin học Vật lý kỹ thuật (Câu 3B)
 
-Ứng dụng Streamlit đọc dữ liệu MATLAB `.mat`, phân tích tín hiệu SpO₂, phát hiện các đợt giảm dưới ngưỡng và xuất kết quả.
+Ứng dụng phân tích tín hiệu bão hòa oxy ngoại vi (SpO₂), được xây dựng bằng **Python** và **Streamlit**. Chương trình cho phép đọc dữ liệu từ tệp MATLAB (`.mat`), trực quan hóa tín hiệu theo thời gian, phát hiện các đợt SpO₂ giảm dưới ngưỡng cài đặt, thống kê kết quả và xuất dữ liệu phân tích.
 
-## Giao diện
+## 1. Mục tiêu và chức năng
 
-Ứng dụng sử dụng bố cục sáng xanh dương: thanh bên trái để tải dữ liệu/cài đặt, các thẻ chỉ số tổng quan, đồ thị tín hiệu, bảng thống kê, danh sách đợt giảm và khu vực xuất kết quả.
+Ứng dụng hỗ trợ các chức năng chính sau:
 
-## Cấu trúc dự án
+- Tải và đọc tệp dữ liệu MATLAB (`.mat`) từ máy tính.
+- Hiển thị tín hiệu SpO₂ theo thời gian bằng đồ thị tương tác.
+- Cho phép thiết lập ngưỡng SpO₂ và thời gian giảm liên tục tối thiểu.
+- Phát hiện các đợt có SpO₂ thấp hơn ngưỡng trong khoảng thời gian liên tục đạt yêu cầu.
+- Đánh dấu các vị trí/đoạn tín hiệu bất thường trên đồ thị và hiển thị cảnh báo khi phát hiện được đợt giảm.
+- Tính số đợt sụt giảm trên mỗi giờ ghi nhận.
+- Hiển thị bảng thống kê tín hiệu và giá trị SpO₂ tổng hợp theo từng giây.
+- Xuất các bảng kết quả dưới dạng CSV hoặc tải toàn bộ kết quả dưới dạng ZIP.
 
-- `app.py`: giao diện Streamlit và luồng tương tác.
-- `spo2_core.py`: các hàm kiểm tra, phân tích tín hiệu và phát hiện đợt giảm SpO₂.
-- `requirements.txt`: các thư viện Python cần cài.
-- `.streamlit/config.toml`: cấu hình màu chủ đạo và giao diện sáng của Streamlit.
-- `01_phan_tich_SpO2.ipynb`: notebook Colab dùng để khảo sát và kiểm thử (không bắt buộc để chạy giao diện).
+**Thông số mặc định theo yêu cầu Câu 3B:** ngưỡng SpO₂ là 95% và thời gian giảm liên tục tối thiểu là 5 giây. Người sử dụng có thể điều chỉnh hai thông số này trong giao diện; khi kiểm tra theo đề bài, sử dụng đúng giá trị mặc định nêu trên.
 
-## Quy tắc phát hiện
+## 2. Công nghệ sử dụng
 
-- Một mẫu được xem là thấp khi `SpO2 < threshold` (mặc định 95%).
-- Các mẫu thấp phải liên tục; khoảng trống thời gian lớn hơn 1,5 lần khoảng lấy mẫu trung vị sẽ ngắt một đợt.
-- Thời lượng một đợt được tính bằng `thời điểm mẫu cuối - thời điểm mẫu đầu + khoảng lấy mẫu trung vị`.
-- Chỉ ghi nhận đợt có thời lượng ít nhất 5 giây (mặc định).
-- Tần suất = số đợt đạt điều kiện / thời lượng bản ghi (giờ).
+| Công nghệ/thư viện | Vai trò |
+|---|---|
+| Python | Ngôn ngữ lập trình |
+| Streamlit | Xây dựng giao diện người dùng (GUI) |
+| NumPy | Tính toán và xử lý mảng số liệu |
+| Pandas | Tổ chức, thống kê và xuất dữ liệu dạng bảng |
+| SciPy | Đọc dữ liệu MATLAB `.mat` |
+| Plotly | Tạo đồ thị tín hiệu tương tác |
 
-## Lưu ý về đơn vị thời gian
+## 3. Cấu trúc repository
 
-Code hiện giả định cột thứ nhất của biến `SpO2` có đơn vị giây. File demo có khoảng lấy mẫu trung vị xấp xỉ 0,1 đơn vị thời gian (tương ứng 10 Hz nếu đơn vị đó là giây). 
-## Chạy trên máy tính
-
-```bash
-python -m venv .venv
+```text
+BTL-THVLKT/
+├── app.py             # Giao diện Streamlit và luồng thao tác của người dùng
+├── spo2_core.py       # Kiểm tra dữ liệu và thuật toán phân tích/phát hiện SpO₂
+├── requirements.txt  # Danh sách thư viện Python cần cài đặt
+└── README.md          # Tài liệu giới thiệu và hướng dẫn sử dụng
 ```
 
-Kích hoạt môi trường ảo rồi cài thư viện:
+Notebook `01_phan_tich_SpO2.ipynb` được sử dụng trong Google Colab để khảo sát và thử nghiệm dữ liệu. Notebook không phải là thành phần bắt buộc để chạy ứng dụng Streamlit.
 
-```bash
+## 4. Định dạng dữ liệu đầu vào
+
+Ứng dụng nhận tệp MATLAB có phần mở rộng `.mat`. Trong tệp cần có biến tên chính xác là **`SpO2`**, được lưu dưới dạng ma trận số có ít nhất hai cột và ít nhất hai dòng:
+
+| Cột | Nội dung |
+|---|---|
+| Cột thứ nhất | Thời gian ghi nhận mẫu (Time) |
+| Cột thứ hai | Giá trị SpO₂ (%) |
+
+Các điều kiện dữ liệu cần đáp ứng:
+
+- Cột thời gian phải có giá trị hữu hạn và tăng nghiêm ngặt theo thứ tự; không được trùng hoặc đảo thứ tự.
+- Dữ liệu phải có ít nhất hai mẫu để xác định khoảng lấy mẫu.
+- Chương trình hiện **giả định cột thời gian có đơn vị giây**. Cần xác nhận đơn vị này theo tài liệu dữ liệu gốc trước khi diễn giải thời lượng, tần số lấy mẫu hoặc số đợt/giờ.
+- Nếu biến `SpO2` không tồn tại hoặc không đúng cấu trúc nêu trên, chương trình sẽ thông báo lỗi đọc/phân tích dữ liệu.
+
+## 5. Nguyên tắc xử lý và phát hiện đợt giảm SpO₂
+
+### 5.1. Điều kiện phát hiện
+
+Một mẫu được xác định là mẫu SpO₂ thấp khi:
+
+\[
+SpO_2(t) < S_{ngưỡng}
+\]
+
+Trong đó, ngưỡng mặc định theo đề bài là 95%. Các mẫu thấp phải xuất hiện liên tục và thời lượng đợt giảm phải đạt tối thiểu 5 giây theo mặc định.
+
+### 5.2. Xác định tính liên tục và thời lượng
+
+- Một mẫu không thấp hơn ngưỡng sẽ kết thúc đoạn giảm đang xét.
+- Một khoảng gián đoạn thời gian lớn hơn 1,5 lần khoảng lấy mẫu trung vị cũng được xem là điểm ngắt giữa hai đoạn.
+- Thời lượng một đoạn được ước tính theo công thức:
+
+\[
+T_{đợt} = t_{cuối} - t_{đầu} + \Delta t_{trung\ vị}
+\]
+
+Trong đó \(\Delta t_{trung\ vị}\) là khoảng lấy mẫu trung vị của tín hiệu.
+
+- Chỉ các đoạn có thời lượng lớn hơn hoặc bằng thời gian tối thiểu đã cài đặt mới được tính là một đợt sụt giảm hợp lệ.
+
+### 5.3. Tần suất sụt giảm
+
+Tần suất được tính bằng số đợt giảm thỏa điều kiện chia cho tổng thời lượng bản ghi tính theo giờ:
+
+\[
+F = \frac{N_{đợt}}{T_{ghi\ nhận}(giờ)}
+\]
+
+Đơn vị kết quả là **đợt/giờ**.
+
+## 6. Kết quả và tệp xuất
+
+Sau khi phân tích, ứng dụng hiển thị các thông tin tổng quan như số mẫu, thời lượng bản ghi, tần số lấy mẫu ước tính, SpO₂ trung bình, nhỏ nhất, lớn nhất, số đợt giảm và tần suất đợt giảm/giờ.
+
+Ứng dụng có thể xuất các tệp sau:
+
+| Tên tệp | Nội dung |
+|---|---|
+| `tong_hop_phan_tich_spo2.csv` | Các chỉ số thống kê tổng quan |
+| `cac_dot_sut_giam_spo2.csv` | Danh sách và thông tin từng đợt giảm đạt điều kiện |
+| `spo2_theo_tung_giay.csv` | SpO₂ trung bình, nhỏ nhất, lớn nhất và số mẫu trong từng khoảng một giây |
+| `du_lieu_spo2_va_co_bat_thuong.csv` | Dữ liệu từng mẫu và cờ xác định mẫu dưới ngưỡng/đợt giảm |
+| `do_thi_spo2.html` | Đồ thị tương tác có thể mở bằng trình duyệt |
+
+Các tệp trên được cung cấp riêng dưới dạng CSV và/hoặc gộp trong gói `ket_qua_phan_tich_spo2.zip` ngay trên giao diện.
+
+## 7. Cài đặt và chạy trên máy tính Windows
+
+### Bước 1. Chuẩn bị
+
+Cài đặt Python và giải nén/tải repository về máy tính. Mở PowerShell hoặc Terminal tại thư mục dự án, nơi có các tệp `app.py` và `requirements.txt`.
+
+### Bước 2. Tạo môi trường ảo
+
+```powershell
+py -m venv .venv
+```
+
+### Bước 3. Kích hoạt môi trường ảo
+
+Trong PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Nếu sử dụng Command Prompt (CMD):
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+### Bước 4. Cài đặt thư viện
+
+```powershell
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+### Bước 5. Khởi chạy ứng dụng
+
+```powershell
 streamlit run app.py
 ```
 
-Mở địa chỉ local mà Streamlit hiển thị (thường là `http://localhost:8501`) và tải file `.mat` có chứa biến `SpO2` dạng ma trận với ít nhất hai cột `[Time, SpO2]`.
+Sau khi khởi chạy, mở địa chỉ Local URL được hiển thị trong Terminal (thường là `http://localhost:8501`). Tải tệp `.mat` tương thích lên giao diện, thiết lập thông số và nhấn **PHÂN TÍCH DỮ LIỆU**.
 
-## Triển khai Streamlit Community Cloud
+## 8. Triển khai trực tuyến bằng Streamlit Community Cloud
 
-Đưa `app.py`, `spo2_core.py`, `requirements.txt`, `README.md` và thư mục `.streamlit` lên repository GitHub. Trên Streamlit Community Cloud, chọn repository, branch và entrypoint `app.py`.
+Repository được sử dụng để triển khai cần có tối thiểu các tệp:
 
-`01_phan_tich_SpO2.ipynb` có thể giữ ở GitHub để lưu quá trình thử nghiệm, nhưng không phải dependency của ứng dụng Streamlit.
+- `app.py`
+- `spo2_core.py`
+- `requirements.txt`
+
+Các bước triển khai tổng quát:
+
+1. Đẩy các tệp trên lên repository GitHub.
+2. Đăng nhập Streamlit Community Cloud bằng tài khoản GitHub.
+3. Tạo ứng dụng mới và chọn đúng repository.
+4. Chọn branch `main` và đặt **Main file path** là `app.py`.
+5. Triển khai ứng dụng và mở đường dẫn được cấp để kiểm tra.
+
+Khi cập nhật mã nguồn và commit lên branch đang triển khai, Streamlit Community Cloud sẽ phát hiện thay đổi và cập nhật ứng dụng.
+
+## 9. Giới hạn và lưu ý
+
+- Độ chính xác của thời lượng giảm và tần suất đợt/giờ phụ thuộc vào việc xác định đúng đơn vị thời gian trong dữ liệu đầu vào.
+- Tần số lấy mẫu được suy ra từ khoảng thời gian trung vị giữa các mẫu và giả định đơn vị thời gian là giây.
+- Kết quả phát hiện phụ thuộc vào ngưỡng và thời gian tối thiểu được thiết lập trên giao diện.
+- Đây là sản phẩm phục vụ mục đích học tập và thực hành xử lý tín hiệu y sinh; không thay thế thiết bị theo dõi y tế, đánh giá chuyên môn hoặc chẩn đoán lâm sàng.
+
+---
+
+**Đề tài:** Câu 3B – Xử lý tín hiệu y sinh cơ bản: nồng độ bão hòa oxy trong máu (SpO₂)  
+**Học phần:** Tin học Vật lý kỹ thuật – Học kỳ 261
