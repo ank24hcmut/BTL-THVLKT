@@ -178,4 +178,4 @@ Khi cập nhật mã nguồn và commit lên branch đang triển khai, Streamli
 
 **Đề tài:** Câu 3B – Xử lý tín hiệu y sinh cơ bản: nồng độ bão hòa oxy trong máu (SpO₂)  
 **Học phần:** Tin học Vật lý kỹ thuật – Học kỳ 261
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6cbcf6f4-7739-4796-9101-adbbc8b6413a" />
+
