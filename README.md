@@ -24,8 +24,7 @@
 
 ## Lưu ý về đơn vị thời gian
 
-Code hiện giả định cột thứ nhất của biến `SpO2` có đơn vị giây. File demo có khoảng lấy mẫu trung vị xấp xỉ 0,1 đơn vị thời gian (tương ứng 10 Hz nếu đơn vị đó là giây). Cần xác nhận đơn vị Time từ tài liệu dữ liệu gốc hoặc giảng viên trước khi kết luận về thời lượng 5 giây và tần số Hz.
-
+Code hiện giả định cột thứ nhất của biến `SpO2` có đơn vị giây. File demo có khoảng lấy mẫu trung vị xấp xỉ 0,1 đơn vị thời gian (tương ứng 10 Hz nếu đơn vị đó là giây). 
 ## Chạy trên máy tính
 
 ```bash
