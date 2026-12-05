@@ -513,8 +513,6 @@ with st.sidebar:
         step=0.5,
         help="Đề bài yêu cầu thời gian liên tục tối thiểu 5 giây.",
     )
-    st.info("Thiết lập mặc định theo đề bài: SpO₂ < 95% liên tục ít nhất 5 giây.")
-
     analyze_clicked = st.button(
         "▶  PHÂN TÍCH DỮ LIỆU",
         type="primary",
@@ -526,10 +524,19 @@ with st.sidebar:
     with st.expander("Hướng dẫn sử dụng", expanded=False):
         st.markdown(
             """
-            1. Chọn tệp dữ liệu `.mat` có biến `SpO2`.
-            2. Giữ ngưỡng 95% và thời gian 5 giây theo đề bài.
-            3. Nhấn **PHÂN TÍCH DỮ LIỆU**.
-            4. Xem đồ thị, các đợt giảm và tải kết quả.
+            1. **Chọn dữ liệu:** Tải lên tệp MATLAB `.mat` có chứa biến số `SpO2`.
+               Biến này cần có dạng ma trận với ít nhất hai cột: cột thứ nhất là
+               thời gian, cột thứ hai là giá trị SpO₂.
+            2. **Thiết lập thông số:** Chọn ngưỡng SpO₂ và thời gian giảm liên tục
+               tối thiểu cần phát hiện. Để thực hiện đúng yêu cầu bài tập, sử dụng
+               ngưỡng **95%** và thời gian **5 giây**.
+            3. **Phân tích:** Nhấn **PHÂN TÍCH DỮ LIỆU** để chương trình xử lý tín hiệu.
+            4. **Xem kết quả:** Theo dõi đồ thị, các vùng bất thường và bảng thống kê.
+            5. **Xuất dữ liệu:** Tải các bảng kết quả dưới dạng CSV hoặc gói ZIP.
+
+            **Lưu ý về dữ liệu:** Cột thời gian cần tăng dần và hiện được chương trình
+            hiểu là giây. Tệp `.mat` phải có tên biến đúng là `SpO2` và đúng cấu trúc
+            nêu trên để chương trình đọc được.
             """
         )
     with st.expander("Thông tin hệ thống", expanded=False):
@@ -539,8 +546,8 @@ with st.sidebar:
         )
 
     st.markdown(
-        "<div style='margin-top:22px;padding-top:14px;border-top:1px solid #d8e5f6;color:#8292a8;font-size:10px;'>"
-        "ĐỒ ÁN HỌC THUẬT<br><b style='color:#54708f;'>ĐH Bách Khoa – ĐHQG TP.HCM</b></div>",
+        "<div style='margin-top:22px;padding-top:14px;border-top:1px solid #d8e5f6;color:#54708f;font-size:10px;font-weight:600;'>"
+        "ĐH Bách Khoa – ĐHQG TP.HCM</div>",
         unsafe_allow_html=True,
     )
 
