@@ -34,7 +34,7 @@
 BTL-THVLKT/
 ├── app.py             # Giao diện Streamlit và luồng thao tác của người dùng
 ├── spo2_core.py       # Kiểm tra dữ liệu và thuật toán phân tích/phát hiện SpO₂
-├── requirements.txt  # Danh sách thư viện Python cần cài đặt
+├── requirements.txt   # Danh sách thư viện Python cần cài đặt
 └── README.md          # Tài liệu giới thiệu và hướng dẫn sử dụng
 ```
 
@@ -62,9 +62,9 @@ Các điều kiện dữ liệu cần đáp ứng:
 
 Một mẫu được xác định là mẫu SpO₂ thấp khi:
 
-\[
-SpO_2(t) < S_{ngưỡng}
-\]
+$$
+\mathrm{SpO}_2(t) < S_{\text{ngưỡng}}
+$$
 
 Trong đó, ngưỡng mặc định theo đề bài là 95%. Các mẫu thấp phải xuất hiện liên tục và thời lượng đợt giảm phải đạt tối thiểu 5 giây theo mặc định.
 
@@ -74,11 +74,11 @@ Trong đó, ngưỡng mặc định theo đề bài là 95%. Các mẫu thấp p
 - Một khoảng gián đoạn thời gian lớn hơn 1,5 lần khoảng lấy mẫu trung vị cũng được xem là điểm ngắt giữa hai đoạn.
 - Thời lượng một đoạn được ước tính theo công thức:
 
-\[
-T_{đợt} = t_{cuối} - t_{đầu} + \Delta t_{trung\ vị}
-\]
+$$
+T_{\text{đợt}} = t_{\text{cuối}} - t_{\text{đầu}} + \Delta t_{\text{trung vị}}
+$$
 
-Trong đó \(\Delta t_{trung\ vị}\) là khoảng lấy mẫu trung vị của tín hiệu.
+Trong đó $\Delta t_{\text{trung vị}}$ là khoảng lấy mẫu trung vị của tín hiệu.
 
 - Chỉ các đoạn có thời lượng lớn hơn hoặc bằng thời gian tối thiểu đã cài đặt mới được tính là một đợt sụt giảm hợp lệ.
 
@@ -86,11 +86,11 @@ Trong đó \(\Delta t_{trung\ vị}\) là khoảng lấy mẫu trung vị của 
 
 Tần suất được tính bằng số đợt giảm thỏa điều kiện chia cho tổng thời lượng bản ghi tính theo giờ:
 
-\[
-F = \frac{N_{đợt}}{T_{ghi\ nhận}(giờ)}
-\]
+$$
+F = \frac{N_{\text{đợt}}}{T_{\text{ghi nhận}}}
+$$
 
-Đơn vị kết quả là **đợt/giờ**.
+Trong đó $T_{\text{ghi nhận}}$ là tổng thời lượng bản ghi, tính bằng giờ. Đơn vị kết quả là **đợt/giờ**.
 
 ## 6. Kết quả và tệp xuất
 
@@ -178,3 +178,4 @@ Khi cập nhật mã nguồn và commit lên branch đang triển khai, Streamli
 
 **Đề tài:** Câu 3B – Xử lý tín hiệu y sinh cơ bản: nồng độ bão hòa oxy trong máu (SpO₂)  
 **Học phần:** Tin học Vật lý kỹ thuật – Học kỳ 261
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6cbcf6f4-7739-4796-9101-adbbc8b6413a" />
